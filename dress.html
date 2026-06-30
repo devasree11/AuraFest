@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dress Collections</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #141e30, #243b55);
+    color: white;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    margin: 20px;
+}
+
+/* Section */
+.section {
+    padding: 20px;
+}
+
+.section h2 {
+    margin-bottom: 10px;
+    border-left: 5px solid #00ffcc;
+    padding-left: 10px;
+}
+
+/* Grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+/* Image */
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px cyan;
+}
+
+/* Popup */
+#popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#popup img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1> Dress Collections</h1>
+
+<!-- 1 -->
+<div class="section">
+<h2>Bridal Wedding Sarees</h2>
+<div class="gallery">
+<img src="../Images/briel sarees.jpg" onclick="openImg(this.src)">
+<img src="../Images/d5.jpg" onclick="openImg(this.src)">
+<img src="../Images/d6.jpg" onclick="openImg(this.src)">
+<img src="../Images/d7.jpg" onclick="openImg(this.src)">
+<img src="../Images/d8.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- 2 -->
+<div class="section">
+<h2>Designer Wedding Gowns</h2>
+<div class="gallery">
+<img src="../Images/g5.jpg" onclick="openImg(this.src)">
+<img src="../Images/g6.jpg" onclick="openImg(this.src)">
+<img src="../Images/g7.jpg" onclick="openImg(this.src)">
+<img src="../Images/g9.jpg" onclick="openImg(this.src)">
+<img src="../Images/g77.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- 3 -->
+<div class="section">
+<h2>Traditional Lehenga Collections</h2>
+<div class="gallery">
+<img src="../Images/t1.jpg" onclick="openImg(this.src)">
+<img src="../Images/t2.jpg  " onclick="openImg(this.src)">
+<img src="../Images/t3.jpg" onclick="openImg(this.src)">
+<img src="../Images/t4.jpg" onclick="openImg(this.src)">
+<img src="../Images/t5.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- 4 -->
+<div class="section">
+<h2>Groom Sherwani & Suits</h2>
+<div class="gallery">
+<img src="../Images/s1.jpg" onclick="openImg(this.src)">
+<img src="../Images/s2.jpg" onclick="openImg(this.src)">
+<img src="../Images/s3.jpg" onclick="openImg(this.src)">
+<img src="../Images/s4.jpg" onclick="openImg(this.src)">
+<img src="../Images/s5.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- 5 -->
+<div class="section">
+<h2>Birthday Party Dresses</h2>
+<div class="gallery">
+<img src="../Images/P1.jpg" onclick="openImg(this.src)">
+<img src="../Images/p2.jpg" onclick="openImg(this.src)">
+<img src="../Images/p3.jpg" onclick="openImg(this.src)">
+<img src="../Images/p4.jpg" onclick="openImg(this.src)">
+<img src="../Images/p5.jpg" onclick="openImg(this.src)">
+</div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" onclick="closeImg()">
+<span class="close">✖</span>
+<img id="popupImg">
+</div>
+
+<script>
+function openImg(src) {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popupImg").src = src;
+}
+
+function closeImg() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

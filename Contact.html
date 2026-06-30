@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Carnival</title>
+<link rel="stylesheet" href="../Css/Contact.css">
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+</head>
+
+<body id="top">
+
+<nav>
+<h2>Vibe Carnival</h2>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Service.html">Services</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+<li><a href="Profile.html">Profile</a></li>
+</ul>
+</nav>
+
+<img src="../Images/g4.jpg" alt="Profile Image" width="250">
+
+<h1>VIBE CARNIVAL</h1>
+<p>Creating Moments That Last Forever</p>
+
+<section class="contact-hero">
+<h2>Let’s Plan Your Celebration</h2>
+<p>
+At Vibe Carnival, we believe every celebration deserves to be unforgettable.
+Whether you're planning a wedding, birthday party, corporate event,
+or cultural function — our team is here to help make it perfect.
+</p>
+</section>
+
+<section class="contact-about">
+<h3>Why Contact Us?</h3>
+<p>
+Our experienced event planners specialize in organizing memorable
+celebrations with elegant decorations, professional coordination,
+and creative themes.
+</p>
+<p>
+Reach out to us to discuss your ideas, get event planning guidance,
+or book our services for your upcoming celebration.
+</p>
+</section>
+
+<section class="contact-form-section">
+
+<h3>Send Us Your Event Details</h3>
+<p>Please fill out the form below and our team will contact you shortly.</p>
+
+<form>
+
+<label for="name">Full Name</label><br>
+<input type="text" id="name" placeholder="Enter your name"><br><br>
+
+<label for="email">Email Address</label><br>
+<input type="email" id="email" placeholder="Enter your email"><br><br>
+
+<label for="subject">Event Type</label><br>
+<input type="text" id="subject" placeholder="Wedding, Birthday, Corporate Event"><br><br>
+
+<label for="message">Event Details</label><br>
+<textarea id="message" rows="6" placeholder="Tell us about your event"></textarea><br><br>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<section class="contact-info">
+<h3>Contact Information</h3>
+<p><strong>Email:</strong> vibecarnivalevents@gmail.com</p>
+<p><strong>Phone:</strong> +91 9700899143</p>
+<p><strong>Address:</strong> Vibe Carnival Events, Celebration Avenue, India</p>
+</section>
+
+<section class="contact-hours">
+<h3>Working Hours</h3>
+<p>Monday – Friday: 10:00 AM – 7:00 PM</p>
+<p>Saturday: 10:00 AM – 5:00 PM</p>
+<p>Sunday: By Appointment Only</p>
+</section>
+
+<section class="contact-faq">
+
+<h3>Frequently Asked Questions</h3>
+
+<h4>What types of events do you organize?</h4>
+<p>We organize weddings, birthday parties, corporate events, and cultural celebrations.</p>
+
+<h4>How early should I book my event?</h4>
+<p>We recommend booking at least 1–2 months in advance for better planning.</p>
+
+<h4>Do you provide decoration and catering?</h4>
+<p>Yes, we offer complete event services including decoration, catering, and coordination.</p>
+
+</section>
+
+<section class="contact-cta">
+<h3>Ready to Celebrate?</h3>
+<p>
+Let us turn your special occasion into a beautiful and memorable event.
+Contact Vibe Carnival today and start planning your perfect celebration.
+</p>
+</section>
+
+
+<div id="messageModal" class="modal">
+
+<div class="modal-content">
+
+<span id="modalIcon"></span>
+
+<h3 id="modalTitle"></h3>
+
+<p id="modalText"></p>
+
+<button id="closeModal">Close</button>
+
+</div>
+
+</div>
+
+
+<footer class="nocturne-footer">
+
+<div class="back-to-top">
+<a href="#top">Back to top</a>
+</div>
+
+<div class="footer-column">
+<h4>Connect With Us</h4>
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+<a href="#">Facebook</a>
+<a href="#">YouTube</a>
+</div>
+
+<div class="footer-column">
+<h4>Let Us Help You</h4>
+<a href="#">Your Bookings</a>
+<a href="#">Customer Support</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+</div>
+
+<div class="footer-lang">
+<h2>Vibe Carnival</h2>
+<div class="footer-options">
+<span>English</span>
+<span>India</span>
+</div>
+</div>
+
+<div class="footer-bottom">
+
+<div class="footer-services">
+
+<div>
+<strong>Vibe Carnival Events</strong>
+<p>Wedding & Grand Celebrations</p>
+</div>
+
+<div>
+<strong>Vibe Carnival Decor</strong>
+<p>Elegant Themes & Decorations</p>
+</div>
+
+<div>
+<strong>Vibe Carnival Studio</strong>
+<p>Photography & Videography</p>
+</div>
+
+<div>
+<strong>Vibe Carnival Catering</strong>
+<p>Delicious Multi-Cuisine Feasts</p>
+</div>
+
+</div>
+
+<p class="copyright">
+© 2026 Vibe Carnival. All rights reserved.
+</p><br>
+
+</div>
+
+</footer>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const form=document.querySelector(".contact-form-section form")
+
+const name=document.getElementById("name")
+const email=document.getElementById("email")
+const subject=document.getElementById("subject")
+const message=document.getElementById("message")
+
+const modal=document.getElementById("messageModal")
+const modalTitle=document.getElementById("modalTitle")
+const modalText=document.getElementById("modalText")
+const modalIcon=document.getElementById("modalIcon")
+const closeModal=document.getElementById("closeModal")
+
+function showModal(icon,title,text){
+
+modalIcon.textContent=icon
+modalTitle.textContent=title
+modalText.textContent=text
+
+modal.style.display="flex"
+
+}
+
+closeModal.onclick=function(){
+
+modal.style.display="none"
+
+}
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault()
+
+if(
+name.value.trim()===""||
+email.value.trim()===""||
+subject.value.trim()===""||
+message.value.trim()===""
+){
+
+showModal(
+"⚠️",
+"Missing Information",
+"Please fill all fields so our team can plan your event."
+)
+
+return
+
+}
+
+const emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+
+if(!email.value.match(emailPattern)){
+
+showModal(
+"❌",
+"Invalid Email",
+"Please enter a valid email address."
+)
+
+return
+
+}
+
+showModal(
+"🎉",
+"Request Sent Successfully",
+"Thank you for contacting Vibe Carnival! Our event planning team will contact you soon."
+)
+
+form.reset()
+
+})
+
+const backTop=document.querySelector(".back-to-top a")
+
+if(backTop){
+
+backTop.addEventListener("click",function(e){
+
+e.preventDefault()
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+})
+
+})
+
+}
+
+const sections=document.querySelectorAll("section")
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1"
+entry.target.style.transform="translateY(0)"
+entry.target.style.transition="all 0.8s ease"
+
+}
+
+})
+
+})
+
+sections.forEach(section=>{
+
+section.style.opacity="0"
+section.style.transform="translateY(40px)"
+
+observer.observe(section)
+
+})
+
+})
+
+</script>
+
+</body>
+</html>

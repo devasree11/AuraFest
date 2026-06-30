@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vibe Carnival</title>
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+<link rel="stylesheet" href="../Css/Profile.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>Vibe Carnival</h2>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Service.html">Services</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+<li><a href="Profile.html">Profile</a></li>
+</ul>
+
+</nav>
+<br>
+
+<h1>VIBE CARNIVAL</h1>
+<p>Thousands of Memories</p>
+
+<section class="contact-hero">
+<h2>Plan Your Dream Wedding With Us</h2>
+<p>
+Every wedding is a once-in-a-lifetime celebration filled with love,
+tradition, and unforgettable memories.  
+At Vibe Carnival Weddings, we transform your vision into a
+beautifully crafted ceremony with elegant themes,
+creative decorations, and flawless planning.
+</p>
+</section>
+
+<section class="contact-about">
+<h3>Why Choose Vibe Carnival Weddings?</h3>
+<p>
+Our professional wedding planners specialize in creating
+breathtaking ceremonies that blend cultural traditions
+with modern elegance.
+</p>
+<p>
+From engagement functions and mehendi ceremonies to grand
+wedding receptions, our team ensures every detail
+is perfectly arranged.
+</p>
+</section>
+
+<h3>Book Your Wedding Consultation</h3>
+<p>Share your wedding details and our planners will contact you soon.</p>
+
+
+<section class="contact-info">
+<h3>Wedding Planning Contact</h3>
+<p><strong>Email:</strong> vibecarnivalevents@gmail.com</p>
+<p><strong>Phone:</strong> +91 9700899143</p>
+<p><strong>Address:</strong> Vibe Carnival Wedding Studio, Celebration Avenue, India</p>
+</section>
+
+<section class="contact-hours">
+<h3>Wedding Consultation Hours</h3>
+<p>Monday – Friday: 10:00 AM – 7:00 PM</p>
+<p>Saturday: 10:00 AM – 5:00 PM</p>
+<p>Sunday: Private Wedding Consultations</p>
+</section>
+
+<section class="contact-faq">
+
+<h3>Wedding Planning Questions</h3>
+
+<h4>What wedding events do you organize?</h4>
+<p>
+We organize complete wedding celebrations including engagement,
+mehendi, sangeet, traditional ceremonies, and grand receptions.
+</p>
+
+<h4>How early should we book our wedding planner?</h4>
+<p>
+We recommend booking 2–3 months before your wedding
+for smooth planning and venue arrangements.
+</p>
+
+<h4>Do you provide decoration and photography?</h4>
+<p>
+Yes. Vibe Carnival offers full wedding services including
+decorations, catering, photography, and event coordination.
+</p>
+
+</section>
+
+<section class="contact-cta">
+<h3>Start Your Wedding Journey</h3>
+<p>
+Let Vibe Carnival Weddings turn your special day into
+a magical celebration filled with beauty, tradition,
+and unforgettable moments.
+</p>
+</section>
+
+
+<div id="messageModal" class="modal">
+
+<div class="modal-content">
+
+<span id="modalIcon"></span>
+
+<h3 id="modalTitle"></h3>
+
+<p id="modalText"></p>
+
+<button id="closeModal">Close</button>
+
+</div>
+
+</div>
+
+
+<footer class="nocturne-footer">
+
+    <div class="back-to-top" id="BackToTop">
+        <a href="#top">Back to top</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Connect With Us</h4>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <a href="#">Your Bookings</a>
+        <a href="#">Customer Support</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+    <div class="footer-lang">
+        <h2>Vibe Carnival</h2>
+        <div class="footer-options">
+            <span>English</span>
+            <span>India</span>
+        </div>
+    </div>
+
+
+    <div class="footer-bottom">
+        <div class="footer-services">
+            <div>
+                <strong>Vibe Carnival Events</strong>
+                <p>Wedding & Grand Celebrations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Decor</strong>
+                <p>Elegant Themes & Decorations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Studio</strong>
+                <p>Photography & Videography</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Catering</strong>
+                <p>Delicious Multi-Cuisine Feasts</p>
+            </div>
+        </div><br>
+
+        <p class="copyright">
+            © 2026 Vibe Carnival. All rights reserved.
+        </p>
+    </div>
+
+    <br><br>
+
+</footer>
+
+<script>
+// =========================
+// Sticky Navbar Padding Fix
+// =========================
+const navbar = document.querySelector('nav');
+const navOffset = navbar.offsetTop;
+const firstHeading = document.querySelector('h1');
+
+function adjustNavbarPadding() {
+  const navHeight = navbar.offsetHeight;
+  if(window.pageYOffset >= navOffset){
+    firstHeading.style.marginTop = navHeight + 20 + "px"; // adds top margin so h1 doesn't jump
+  } else {
+    firstHeading.style.marginTop = "120px"; // default margin
+  }
+}
+
+window.addEventListener('scroll', adjustNavbarPadding);
+window.addEventListener('resize', adjustNavbarPadding);
+window.addEventListener('load', adjustNavbarPadding);
+
+// =========================
+// Back-to-top Smooth Scroll
+// =========================
+const backToTop = document.getElementById('BackToTop');
+if(backToTop){
+  backToTop.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+}
+
+// =========================
+// Section Fade-in on Scroll
+// =========================
+const sections = document.querySelectorAll('section');
+const observerOptions = { threshold: 0.1 };
+
+const sectionObserver = new IntersectionObserver((entries, observer)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+      entry.target.style.transition = 'all 1s ease-out';
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+sections.forEach(section=>{
+  section.style.opacity = 0;
+  section.style.transform = 'translateY(50px)';
+  sectionObserver.observe(section);
+});
+
+// =========================
+// Form Submission Modal
+// =========================
+const form = document.querySelector('form');
+const modal = document.getElementById('messageModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+const closeModal = document.getElementById('closeModal');
+
+if(form && modal){
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    
+    // You can add actual form validation here
+    
+    // Show modal
+    modal.style.display = 'flex';
+    modalTitle.textContent = "Wedding Request Sent!";
+    modalText.textContent = "Thank you for sharing your details. Our planners will contact you shortly.";
+    
+    // Clear form
+    form.reset();
+  });
+  
+  closeModal.addEventListener('click', function(){
+    modal.style.display = 'none';
+  });
+
+  // Close modal on outside click
+  window.addEventListener('click', function(e){
+    if(e.target === modal){
+      modal.style.display = 'none';
+    }
+  });
+}
+
+// =========================
+// Optional: subtle hover animation for images
+// =========================
+const images = document.querySelectorAll('section img');
+images.forEach(img=>{
+  img.style.transition = 'transform 0.3s ease';
+  img.addEventListener('mouseenter', ()=> img.style.transform = 'scale(1.05)');
+  img.addEventListener('mouseleave', ()=> img.style.transform = 'scale(1)');
+});
+</script>
+
+</body>
+</html>

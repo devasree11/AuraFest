@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vibe Carnival - Services</title>
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+<link rel="stylesheet" href="../Css/Service.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>Vibe Carnival</h2>
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Service.html">Services</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+<li><a href="Profile.html">Profile</a></li>
+</ul>
+
+</nav>
+<br>
+
+<!-- INTRO -->
+
+<section>
+
+<h2>Our Celebration Services</h2>
+
+<p>
+Vibe Carnival provides complete celebration planning for weddings, birthdays,
+receptions, and many other special occasions. We combine creativity,
+professional coordination, and elegant design to deliver unforgettable events.
+</p>
+
+</section>
+
+<hr>
+
+
+<!-- EVENT FUNCTIONS -->
+
+<section>
+
+<h2><a href="events.html">Event Functions</a></h2>
+
+<img src="../Images/E1.jpg" alt="Event Functions" width="400">
+
+<p>Wedding Ceremonies</p>
+<p>Birthday Celebrations</p>
+<p>Reception Parties</p>
+<p>Engagement Functions</p>
+<p>Anniversary Celebrations</p>
+<p>Corporate Events</p>
+
+</section>
+
+<hr>
+
+
+<!-- DRESS COLLECTION -->
+
+<section>
+
+<h2><a href="dress.html">Dress Collections</a></h2>
+
+<img src="../Images/D1.jpg" alt="Dress Collection" width="400">
+
+<p>Bridal Wedding Sarees</p>
+<p>Designer Wedding Gowns</p>
+<p>Traditional Lehenga Collections</p>
+<p>Groom Sherwani & Suits</p>
+<p>Birthday Party Dresses</p>
+
+</section>
+
+<hr>
+
+
+<!-- MAKEUP -->
+
+<section>
+
+<h2><a href="makeup.html">Makeup & Styling</a></h2>
+
+<img src="../Images/M1.jpg" alt="Makeup Styling" width="400">
+
+<p>Bridal Makeup</p>
+<p>Birthday Party Makeup</p>
+<p>Reception Makeup</p>
+<p>Hair Styling</p>
+<p>Beauty Consultation</p>
+
+</section>
+
+<hr>
+
+
+<!-- FOOD -->
+
+<section>
+
+<h2><a href="food.html">Food & Catering</a></h2>
+
+<img src="../Images/F1.jpg" alt="Food Catering" width="400">
+
+<p>Traditional Wedding Feast</p>
+<p>Birthday Party Catering</p>
+<p>Multi-Cuisine Buffet</p>
+<p>Dessert Counters</p>
+<p>Live Cooking Stations</p>
+
+</section>
+
+<hr>
+
+
+<!-- PHOTOGRAPHY -->
+
+<section>
+
+<h2><a href="photography.html">Photography & Videography</a></h2>
+
+<img src="../Images/g1.jpg" alt="Photography" width="400">
+
+<p>Wedding Photography</p>
+<p>Birthday Event Photography</p>
+<p>Pre-Wedding Photoshoot</p>
+<p>Candid Photography</p>
+<p>Drone Videography</p>
+
+</section>
+
+<hr>
+
+
+<!-- DECORATION -->
+
+<section>
+
+<h2><a href="decoration.html">Decoration & Event Themes</a></h2>
+
+<img src="../Images/DE1.jpg" alt="Decoration" width="400">
+
+<p>Wedding Stage Decoration</p>
+<p>Birthday Theme Decoration</p>
+<p>Reception Hall Decoration</p>
+<p>Floral Decoration</p>
+<p>Lighting Setup</p>
+
+</section>
+<hr>
+
+<!-- FOOTER (same as home page reference) -->
+
+<footer class="nocturne-footer">
+
+    <div class="back-to-top" id="BackToTop">
+        <a href="#top">Back to top</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Connect With Us</h4>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <a href="#">Your Bookings</a>
+        <a href="#">Customer Support</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+    <div class="footer-lang">
+        <h2>Vibe Carnival</h2>
+        <div class="footer-options">
+            <span>English</span>
+            <span>India</span>
+        </div>
+    </div>
+
+
+    <div class="footer-bottom">
+        <div class="footer-services">
+            <div>
+                <strong>Vibe Carnival Events</strong>
+                <p>Wedding & Grand Celebrations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Decor</strong>
+                <p>Elegant Themes & Decorations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Studio</strong>
+                <p>Photography & Videography</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Catering</strong>
+                <p>Delicious Multi-Cuisine Feasts</p>
+            </div>
+        </div><br>
+
+        <p class="copyright">
+            © 2026 Vibe Carnival. All rights reserved.
+        </p>
+    </div>
+
+    <br><br>
+
+</footer>
+
+<script>
+  // =========================
+  // Sticky Navbar with Content Padding
+  // =========================
+  const navbar = document.querySelector('nav');
+  const navOffset = navbar.offsetTop;
+
+  // Get navbar height dynamically
+  function updateNavbarPadding() {
+    const navHeight = navbar.offsetHeight;
+    const firstSection = document.querySelector('section');
+    if (window.pageYOffset > navOffset) {
+      navbar.style.position = 'fixed';
+      navbar.style.top = '0';
+      navbar.style.width = '100%';
+      navbar.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
+
+      // Add padding to first section so content doesn't jump
+      firstSection.style.paddingTop = navHeight + 'px';
+    } else {
+      navbar.style.position = 'static';
+      navbar.style.boxShadow = 'none';
+      firstSection.style.paddingTop = '0';
+    }
+  }
+
+  window.addEventListener('scroll', updateNavbarPadding);
+  window.addEventListener('resize', updateNavbarPadding); // update if window resizes
+  window.addEventListener('load', updateNavbarPadding);
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Vibe Carnival</title>
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+<link rel="stylesheet" href="../Css/Signup.css">
+
+</head>
+
+<body>
+
+<h1>Vibe Carnival</h1>
+<p>Thousands of Memories</p>
+
+<section>
+
+<h2>Create Your Account</h2>
+
+<form id="signupForm" novalidate>
+
+<label>Name:</label>
+<input type="text" id="name">
+
+<label>Email:</label>
+<input type="email" id="email">
+
+<label>Password:</label>
+<input type="password" id="password">
+
+<label>Confirm Password:</label>
+<input type="password" id="confirmPassword">
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p>
+Already have an account?
+<a href="Login.html">Login</a>
+</p>
+
+</section>
+
+<!-- POPUP MODAL -->
+
+<div id="popup" class="popup">
+
+<div class="popup-card">
+
+<div id="popupIcon" class="popup-icon"></div>
+
+<h3 id="popupTitle"></h3>
+
+<p id="popupText"></p>
+
+<button id="popupBtn">OK</button>
+
+</div>
+
+</div>
+
+<script>
+
+const popup = document.getElementById("popup");
+const popupTitle = document.getElementById("popupTitle");
+const popupText = document.getElementById("popupText");
+const popupIcon = document.getElementById("popupIcon");
+const popupBtn = document.getElementById("popupBtn");
+
+function showPopup(icon,title,message){
+
+popupIcon.textContent = icon;
+popupTitle.textContent = title;
+popupText.textContent = message;
+
+popup.style.display="flex";
+
+popupBtn.textContent="OK";
+
+popupBtn.onclick=function(){
+popup.style.display="none";
+}
+
+}
+
+const form = document.getElementById("signupForm");
+
+form.addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let password=document.getElementById("password").value.trim();
+let confirm=document.getElementById("confirmPassword").value.trim();
+
+let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(name===""){
+showPopup("⚠","Name Required","Please enter your name.");
+return;
+}
+
+if(!emailPattern.test(email)){
+showPopup("⚠","Invalid Email","Please enter a valid email.");
+return;
+}
+
+if(password.length<6){
+showPopup("⚠","Weak Password","Password must be at least 6 characters.");
+return;
+}
+
+if(password!==confirm){
+showPopup("⚠","Password Mismatch","Passwords do not match.");
+return;
+}
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let existing=users.find(u=>u.email===email);
+
+if(existing){
+showPopup("⚠","Account Exists","Email already registered.");
+return;
+}
+
+let newUser={
+username:name,
+email:email,
+password:password
+};
+
+users.push(newUser);
+
+localStorage.setItem("users",JSON.stringify(users));
+
+showPopup("✓","Account Created","Your account has been created successfully.");
+
+popupBtn.textContent="Go to Login";
+
+popupBtn.onclick=function(){
+
+popup.style.display="none";
+
+window.location.href="Login.html";
+
+};
+
+});
+
+</script>
+
+</body>
+</html>

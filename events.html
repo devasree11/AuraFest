@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Royal Mandapam Booking</title>
+    <link rel="stylesheet" href="../Css/events.css">
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+</head>
+<body>
+
+    <center>
+        <h1> Royal Mandapam </h1>
+        <p><i>Select your event and book instantly</i></p>
+    </center>
+
+    <hr>
+
+    <h2> Our Events & Booking</h2>
+
+    <!-- Wedding -->
+    <div class="event-card">
+    <h3> Wedding Royal Package – ₹1,50,000</h3>
+    <p>Grand wedding setup with decoration, lighting, and seating.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+</div>
+
+    <hr>
+
+    <!-- Birthday -->
+     <div class="event-card">
+    <h3> Birthday Bliss – ₹25,000</h3>
+    <p>Fun and colorful birthday celebration setup.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+    </div>
+
+    <hr>
+
+    <!-- Reception -->
+     <div class="event-card">
+    <h3> Reception Elegance – ₹80,000</h3>
+    <p>Stylish stage, lighting, and dining arrangement.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+    </div>
+
+    <hr>
+
+    <!-- Engagement -->
+     <div class="event-card">
+    <h3> Engagement Classic – ₹50,000</h3>
+    <p>Elegant engagement stage with lighting.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+    </div>
+
+    <hr>
+
+    <!-- Anniversary -->
+     <div class="event-card">
+    <h3> Anniversary Special – ₹30,000</h3>
+    <p>Romantic themed celebration setup.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+</div>
+    <hr>
+
+    <!-- Corporate -->
+     <div class="event-card">
+    <h3> Corporate Pro – ₹60,000</h3>
+    <p>Professional meeting setup with projector and sound.</p>
+
+    <form>
+        Name: <input type="text"><br>
+        Date: <input type="date"><br>
+        Guests: <input type="number"><br>
+        <a href="payment.html">
+    <button type="button">Book Now</button>
+</a>
+    </form>
+    </div>
+
+    <hr>
+    <div class="overlay"></div>
+
+<div class="overlay"></div>
+
+<div class="popup">
+<h2 id="popupTitle">Message</h2>
+<p id="popupText"></p>
+<button onclick="closePopup()">OK</button>
+</div>
+
+    <center>
+        <h3> Book Easily • Celebrate Happily </h3>
+    </center>
+<script>
+
+const overlay = document.querySelector(".overlay");
+const popup = document.querySelector(".popup");
+const popupText = document.getElementById("popupText");
+const popupTitle = document.getElementById("popupTitle");
+
+function showPopup(title,message){
+popupTitle.innerHTML = title;
+popupText.innerHTML = message;
+
+overlay.style.display = "block";
+popup.style.display = "block";
+
+setTimeout(()=>{
+popup.classList.add("show");
+},50);
+}
+
+function closePopup(){
+popup.style.display = "none";
+overlay.style.display = "none";
+popup.classList.remove("show");
+}
+
+// FORM
+document.querySelectorAll("form").forEach(form => {
+
+form.addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = form.querySelector('input[type="text"]').value;
+let date = form.querySelector('input[type="date"]').value;
+let guests = form.querySelector('input[type="number"]').value;
+
+if(name === "" || date === "" || guests === ""){
+showPopup("Invalid Input","Please fill all details");
+return;
+}
+
+let eventName = form.parentElement.querySelector("h3").innerText;
+
+showPopup("Booking Confirmed", + eventName);
+
+form.reset();
+
+});
+
+});
+
+</script>
+</body>
+</html>

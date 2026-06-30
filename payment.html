@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wedding & Event Payment</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.payment-container {
+  position: relative;
+  width: 90%;
+  max-width: 380px;
+  padding: 30px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #1E3A8A; /* Nice dark blue color */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid #2C3E50; /* Dark blue-gray border */
+  color: #fff;
+}
+
+.payment-container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #2c3e50, #34495e, #2c3e50);
+  background-size: 600% 600%;
+  animation: gradientAnim 20s ease infinite;
+  z-index: -1;
+  filter: blur(50px);
+}
+
+@keyframes gradientAnim {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #ddd;
+  font-size: 0.9em;
+}
+
+input, select {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #2C3E50; /* Dark blue input background */
+  color: #fff;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 8px #3498db; /* Bright blue glow on focus */
+}
+
+button {
+  background: #2C3E50; /* Dark blue button */
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #34495e; /* Slightly lighter on hover */
+}
+
+.payment-summary {
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  display: none;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.9em;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.success-message {
+  display: none;
+  text-align: center;
+  padding: 15px;
+  background: #28a745; /* Green for success */
+  color: #fff;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-size: 1em;
+  animation: fadeIn 0.5s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<div class="payment-container">
+  <h2>Wedding & Event Payment</h2>
+  <form id="paymentForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Your full name" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="you@example.com" required />
+
+    <label for="serviceType">Service Type</label>
+    <select id="serviceType" required>
+      <option value="">Select Service</option>
+      <option value="Wedding">Wedding</option>
+      <option value="Event">Event</option>
+    </select>
+
+    <label for="date">Event Date</label>
+    <input type="date" id="date" required />
+
+    <label for="amount">Amount ($)</label>
+    <input type="number" id="amount" placeholder="Total amount" min="1" required />
+
+    <label for="paymentType">Type of Payment</label>
+    <select id="paymentType" required>
+      <option value="">Select Payment Method</option>
+      <option value="GPay">GPay</option>
+      <option value="PhonePe">PhonePe</option>
+      <option value="Cash">Cash</option>
+      <option value="Paytm">Paytm</option>
+      <option value="Bank Transfer">Bank Transfer</option>
+    </select>
+
+    <button type="submit">Pay Now</button>
+  </form>
+
+  <div class="payment-summary" id="paymentSummary">
+    <h3>Payment Details</h3>
+    <p><strong>Name:</strong> <span id="summaryName"></span></p>
+    <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+    <p><strong>Service:</strong> <span id="summaryService"></span></p>
+    <p><strong>Date:</strong> <span id="summaryDate"></span></p>
+    <p><strong>Amount:</strong> $<span id="summaryAmount"></span></p>
+    <p><strong>Payment Method:</strong> <span id="summaryPayment"></span></p>
+  </div>
+  <div class="success-message" id="successMessage">
+    Payment Successful! 🎉
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('paymentForm');
+  const summary = document.getElementById('paymentSummary');
+  const successMsg = document.getElementById('successMessage');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('serviceType').value;
+    const date = document.getElementById('date').value;
+    const amount = document.getElementById('amount').value;
+    const paymentMethod = document.getElementById('paymentType').value;
+
+    if(!name || !email || !service || !date || !amount || !paymentMethod) {
+      alert('Please fill all fields correctly.');
+      return;
+    }
+
+    document.getElementById('summaryName').textContent = name;
+    document.getElementById('summaryEmail').textContent = email;
+    document.getElementById('summaryService').textContent = service;
+    document.getElementById('summaryDate').textContent = date;
+    document.getElementById('summaryAmount').textContent = amount;
+    document.getElementById('summaryPayment').textContent = paymentMethod;
+
+    summary.style.display = 'block';
+    successMsg.style.display = 'block';
+
+    setTimeout(() => {
+      form.reset();
+      summary.style.display = 'none';
+      successMsg.style.display = 'none';
+    }, 5000);
+  });
+</script>
+</body>
+</html>

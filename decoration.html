@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Decoration & Event Themes</title>
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fff9f4;
+}
+
+.services{
+padding:70px 60px;
+text-align:center;
+}
+
+.services h2{
+font-size:42px;
+color:#b76e00;
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(183,110,0,.25);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+transition:.5s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.card h3{
+margin:20px;
+color:#b76e00;
+}
+
+.card p{
+padding:0 20px 20px;
+line-height:26px;
+color:#555;
+}
+
+.btn{
+margin-bottom:25px;
+padding:12px 30px;
+background:#b76e00;
+color:white;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:.4s;
+}
+
+.btn:hover{
+background:#d18f00;
+}
+
+@media(max-width:768px){
+
+.services{
+padding:40px 20px;
+}
+
+.services h2{
+font-size:34px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<section class="services">
+
+<h2>Decoration & Event Themes</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="../Images/DE1.jpg" alt="Wedding Stage Decoration">
+
+<h3>Wedding Stage Decoration</h3>
+
+<p>Beautiful stage decorations with flowers, lights, and elegant backdrops for your wedding.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="../Images/DE2.jpg" alt="Birthday Theme Decoration">
+
+<h3>Birthday Theme Decoration</h3>
+
+<p>Creative balloon decorations and customized birthday themes for kids and adults.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="../Images/DE3.jpg" alt="Reception Hall Decoration">
+
+<h3>Reception Hall Decoration</h3>
+
+<p>Luxury reception hall decorations with elegant lighting and floral arrangements.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="../Images/DE4.jpg" alt="Floral Decoration">
+
+<h3>Floral Decoration</h3>
+
+<p>Fresh flower decorations for weddings, engagements, receptions, and celebrations.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="../Images/DE5.jpg" alt="Lighting Setup">
+
+<h3>Lighting Setup</h3>
+
+<p>Premium LED lighting, stage lights, decorative lights, and special effects.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+<div class="card">
+
+<img src="../Images/DE6.jpg" alt="Entrance Decoration">
+
+<h3>Entrance Decoration</h3>
+
+<p>Luxury entrance arches, welcome boards, flower pathways, and grand event entrances.</p>
+
+<button class="btn" onclick="bookNow()">Book Now</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+    function bookNow(){
+
+alert("Thank you for choosing our Decoration Services!");
+
+}
+
+const cards=document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseenter",()=>{
+
+card.style.transform="translateY(-10px)";
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform="translateY(0px)";
+
+});
+
+});
+</script>
+</body>
+
+</html>

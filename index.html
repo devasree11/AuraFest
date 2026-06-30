@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Carnival</title>
+<link rel="icon" href="../Images/Profile.jpg" type="image/jpg">
+<link rel="stylesheet" href="../Css/Home.css">
+</head>
+
+<body>
+
+<nav>
+<h2>Vibe Carnival</h2>
+
+<ul>
+<li><a href="Home.html">Home</a></li>
+<li><a href="Service.html">Services</a></li>
+<li><a href="About.html">About</a></li>
+<li><a href="Contact.html">Contact</a></li>
+<li><a href="Profile.html">Profile</a></li>
+</ul>
+</nav>
+
+<div class="hero">
+
+<div class="slide active">
+<img src="../Images/DE1.jpg">
+</div>
+
+<div class="slide">
+<img src="../Images/g1.jpg">
+</div>
+
+<div class="slide">
+<img src="../Images/g2.jpg">
+</div>
+
+<div class="slide">
+<img src="../Images/g3.jpg">
+</div>
+
+<div class="slide">
+<img src="../Images/g9.jpg">
+</div>
+</div>
+
+<section>
+
+<hr>
+
+<h2>About Vibe Carnival</h2>
+
+<p>
+Vibe Carnival is a passionate event planning and celebration management service dedicated
+to creating unforgettable moments for every occasion. Our team believes that every event
+tells a story, and we work closely with our clients to transform their vision into a
+beautiful reality.
+</p>
+
+<hr>
+
+<p>
+From intimate family gatherings to grand wedding ceremonies, we provide creative concepts,
+elegant decoration, and professional event coordination. Our goal is to make every
+celebration stress-free while delivering an experience that guests will remember forever.
+</p>
+
+<hr>
+
+<p>
+With a deep understanding of cultural traditions and modern event trends, Vibe Carnival
+brings together creativity, technology, and professional planning to craft events that
+are both meaningful and visually stunning.
+</p>
+
+<hr>
+
+<p>
+Vibe Carnival is a creative event management service focused on delivering
+beautiful celebrations and unforgettable experiences. We specialize in
+designing elegant weddings, birthday parties, engagement ceremonies,
+and traditional cultural events.
+</p>
+
+<hr>
+<h4>Our Services</h4>
+<br>
+<p>Wedding Planning</p>
+<p>Birthday Celebrations</p>
+<p>Engagement Ceremonies</p>
+<p>Traditional Cultural Events</p>
+<p>Corporate Event Decoration</p>
+
+<hr>
+
+<footer class="nocturne-footer">
+
+    <div class="back-to-top" id="BackToTop">
+        <a href="#top">Back to top</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Connect With Us</h4>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+    </div>
+
+    <div class="footer-column">
+        <h4>Let Us Help You</h4>
+        <a href="#">Your Bookings</a>
+        <a href="#">Customer Support</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+    </div>
+
+    <div class="footer-lang">
+        <h2>Vibe Carnival</h2>
+        <div class="footer-options">
+            <span>English</span>
+            <span>India</span>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-services">
+            <div>
+                <strong>Vibe Carnival Events</strong>
+                <p>Wedding & Grand Celebrations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Decor</strong>
+                <p>Elegant Themes & Decorations</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Studio</strong>
+                <p>Photography & Videography</p>
+            </div>
+            <div>
+                <strong>Vibe Carnival Catering</strong>
+                <p>Delicious Multi-Cuisine Feasts</p>
+            </div>
+        </div>
+
+        <p class="copyright">
+            © 2026 Vibe Carnival. All rights reserved.
+        </p>
+    </div>
+
+
+</footer>
+
+<script>
+    // ===============================
+// HERO SLIDESHOW
+// ===============================
+
+const slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+
+function showSlide(index){
+
+slides.forEach((slide)=>{
+slide.classList.remove("active");
+});
+
+slides[index].classList.add("active");
+
+}
+
+function nextSlide(){
+
+currentSlide++;
+
+if(currentSlide >= slides.length){
+currentSlide = 0;
+}
+
+showSlide(currentSlide);
+
+}
+
+setInterval(nextSlide,3000);
+
+
+// ===============================
+// NAVBAR BACKGROUND ON SCROLL
+// ===============================
+
+const nav = document.querySelector("nav");
+
+window.addEventListener("scroll",function(){
+
+if(window.scrollY > 80){
+nav.style.background = "rgba(60,20,20,0.85)";
+}
+else{
+nav.style.background = "rgba(90,30,30,0.45)";
+}
+
+});
+
+
+// ===============================
+// SCROLL REVEAL ANIMATION
+// ===============================
+
+const revealElements = document.querySelectorAll("section h2, section p, section h4");
+
+function revealOnScroll(){
+
+revealElements.forEach((element)=>{
+
+const elementTop = element.getBoundingClientRect().top;
+const windowHeight = window.innerHeight;
+
+if(elementTop < windowHeight - 100){
+element.style.opacity = "1";
+element.style.transform = "translateY(0)";
+}
+
+});
+
+}
+
+window.addEventListener("scroll",revealOnScroll);
+
+
+// Initial hidden style
+revealElements.forEach((element)=>{
+element.style.opacity = "0";
+element.style.transform = "translateY(40px)";
+element.style.transition = "all 0.8s ease";
+});
+
+
+// ===============================
+// SMOOTH BACK TO TOP
+// ===============================
+
+const backToTop = document.querySelector('a[href="#top"]');
+
+if(backToTop){
+
+backToTop.addEventListener("click",function(e){
+
+e.preventDefault();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+}
+
+
+// ===============================
+// ACTIVE NAV LINK ON CLICK
+// ===============================
+
+const navLinks = document.querySelectorAll("nav ul li a");
+
+navLinks.forEach(link => {
+
+link.addEventListener("click",function(){
+
+navLinks.forEach(item => item.classList.remove("active"));
+
+this.classList.add("active");
+
+});
+
+});
+
+
+// ===============================
+// HERO IMAGE ZOOM EFFECT
+// ===============================
+
+const heroImages = document.querySelectorAll(".slide img");
+
+function zoomEffect(){
+
+heroImages.forEach((img)=>{
+img.style.transform = "scale(1)";
+});
+
+const activeImg = document.querySelector(".slide.active img");
+
+if(activeImg){
+activeImg.style.transform = "scale(1.05)";
+activeImg.style.transition = "transform 4s ease";
+}
+
+}
+
+setInterval(zoomEffect,4000);
+
+zoomEffect();
+</script>
+
+</body>
+</html>
